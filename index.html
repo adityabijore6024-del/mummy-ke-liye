@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Women's Day</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffdde1,#fcb69f,#ff9a9e);
+overflow:auto;
+padding:40px 0;
+}
+
+/* Sparkles */
+
+.star{
+position:absolute;
+font-size:16px;
+animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+0%,100%{opacity:0.2}
+50%{opacity:1}
+}
+
+/* Falling flowers */
+
+.flower{
+position:absolute;
+font-size:22px;
+animation:fall 8s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh) rotate(0);opacity:0}
+30%{opacity:1}
+100%{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+
+/* Card */
+
+.card{
+background:white;
+padding:50px;
+max-width:600px;
+text-align:center;
+border-radius:25px;
+box-shadow:0 20px 60px rgba(0,0,0,0.2);
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.03);
+box-shadow:0 35px 80px rgba(0,0,0,0.3);
+}
+
+h1{
+font-size:40px;
+color:#e91e63;
+margin-bottom:15px;
+}
+
+#message{
+font-size:18px;
+color:#444;
+line-height:28px;
+min-height:90px;
+}
+
+/* Button */
+
+button{
+margin-top:25px;
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:#e91e63;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 10px 25px rgba(233,30,99,0.4);
+}
+
+button:hover{
+transform:scale(1.1);
+background:#d81b60;
+}
+
+/* Image */
+
+#specialImage{
+margin-top:25px;
+display:none;
+width:100%;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,0.3);
+transition:0.4s;
+}
+
+#specialImage:hover{
+transform:scale(1.05);
+box-shadow:0 25px 60px rgba(0,0,0,0.5);
+}
+
+.footer{
+margin-top:20px;
+color:#888;
+}
+
+/* Hearts explosion */
+
+.heart{
+position:absolute;
+font-size:24px;
+animation:explode 1s forwards;
+}
+
+@keyframes explode{
+0%{transform:scale(1);opacity:1}
+100%{transform:translateY(-200px) scale(2);opacity:0}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- sparkles -->
+<div class="star" style="top:10%;left:20%">✨</div>
+<div class="star" style="top:40%;left:80%">✨</div>
+<div class="star" style="top:70%;left:30%">✨</div>
+
+<!-- flowers -->
+<div class="flower" style="left:10%">🌸</div>
+<div class="flower" style="left:40%">🌺</div>
+<div class="flower" style="left:70%">🌷</div>
+<div class="flower" style="left:90%">💮</div>
+
+<div class="card">
+
+<h1>Happy Women's Day 🌸</h1>
+
+<div id="message"></div>
+
+<button onclick="showSpecial()">You Are Special 💖</button>
+
+<img id="specialImage" src="womens.jpeg">
+
+<div class="footer">
+Aditya wishes you a wonderful Women's Day
+</div>
+
+</div>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const text="एक महिला सिर्फ दुनिया का हिस्सा नहीं है - वह दुनिया के अस्तित्व का कारण है।सभी सशक्त, प्रेरणादायक और खूबसूरत महिलाओं को महिला दिवस की हार्दिक शुभकामनाएं, जो हर दिन जीवन को रोशन करती हैं। 🌸“हर सफलता, हर मुस्कान और हर सपने के पीछे एक ऐसी सशक्त महिला होती है जिसने प्यार और उम्मीद पर विश्वास किया।आज हम आपको और आपकी अद्भुत भावना को सलाम करते हैं। महिला दिवस की हार्दिक शुभकामनाएं।” 🌷 " ;
+
+let i=0;
+
+function type(){
+if(i<text.length){
+document.getElementById("message").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,35);
+}
+}
+
+type();
+
+function showSpecial(){
+
+document.getElementById("specialImage").style.display="block";
+
+for(let i=0;i<15;i++){
+let heart=document.createElement("div");
+heart.innerHTML="💖";
+heart.className="heart";
+heart.style.left=Math.random()*window.innerWidth+"px";
+heart.style.top=window.innerHeight-100+"px";
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),1000);
+}
+
+}
+
+</script>
+
+</body>
+</html>
